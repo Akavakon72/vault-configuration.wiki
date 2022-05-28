@@ -1,11 +1,11 @@
-Create Spring boot application with 
+# ## # Create Spring boot application with 
 
 ```
    <groupId>org.springframework.cloud</groupId>
    <artifactId>spring-cloud-starter-vault-config</artifactId>
 ```
 
-version of dependency are:
+## version of dependency are:
 ```
 <parent>
    <groupId>org.springframework.boot</groupId>
@@ -21,7 +21,22 @@ version of dependency are:
 
 ```
 
-open application in desired IDE
+## Dependency management for spring cloud
+
+```
+      <dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+```
+open application in desired IDE [Next](https://github.com/Akavakon72/vault-configuration/wiki/Vault-Installation-and-getting-started.)
 
 
 
