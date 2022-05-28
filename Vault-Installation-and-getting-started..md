@@ -1,11 +1,13 @@
-Download and install Hashicorp vault : https://www.vaultproject.io/downloads
+# Spring boot application changes for vault:
 
-Start Vault in dev profile:
+**Download and install** Hashicorp vault : https://www.vaultproject.io/downloads
+
+Start Vault in **dev** profile:
 ```
 vault server -dev   
 ```
 
-Output for this will get the ip and token:
+## Output for this will get the ip and token:
 ```
 ==> Vault server configuration:
 
@@ -84,19 +86,19 @@ Root Token: hvs.MzlPqmEJCSsLNeBJukJP1AyO
 Development mode should NOT be used in production installations!
 ```
 
-Copy the token and update `bootstrap.properties` file token value.
+Copy the token and update `**bootstrap.properties**` file token value.
 
 we can create few secret below to access.
 
-Enable create new search engine `http://localhost:8200/ui/vault/settings/mount-secret-backend` and update new engine "test" to `bootstrap.properties` file backend value.
+Enable ** create new search engine ** `backend` `http://localhost:8200/ui/vault/settings/mount-secret-backend` and update new engine "test" to `bootstrap.properties` file backend value.
 
 <img width="1429" alt="image" src="https://user-images.githubusercontent.com/29483679/170823870-a5a876ba-7fb9-40f6-9159-01aff22b629c.png">
 
-create new secret that can be default or based on env if default can give `spring.application.name` if with env we can provide `spring.application.name\{profile}` `http://localhost:8200/ui/vault/secrets/{new engine name}/create`
+create new secret that can be default or based on env if default can give `spring.application.name` if with env we can provide `spring.application.name\**{profile}**` `http://localhost:8200/ui/vault/secrets/**{new engine name}**/create`
 
 <img width="1432" alt="image" src="https://user-images.githubusercontent.com/29483679/170823885-2ef0d59c-4338-4acd-82c5-073ee3b51674.png">
 
-create new version secret for env specific or default.
+create **new version secret **for env specific or default.
 
 <img width="1431" alt="image" src="https://user-images.githubusercontent.com/29483679/170823904-369a0ed5-93ed-4899-baf1-ed201fddf5e5.png">
 
