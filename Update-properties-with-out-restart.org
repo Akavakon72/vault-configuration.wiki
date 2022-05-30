@@ -1,0 +1,29 @@
+*** Update the changed secret from vault without restarting server
+
+1. we need to add dependency of actuator and allow all the management end point.
+```
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+change properties file
+
+```
+management.endpoints.web.exposure.include:*
+```
+
+2. Add Refresh scope to the bean which has dependency.
+```
+@RestController
+@RefreshScope
+public class HelloController {
+```
+
+3. need to request refresh api of actuator
+
+```
+<server-url>/actuator/refresh
+```
+
+it will refresh all the bean which is marked in refresh scope.
